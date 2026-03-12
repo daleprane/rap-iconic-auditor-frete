@@ -1,0 +1,50 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="ChargeDialog"
+        title="Tarifário"
+        contentWidth="70%"
+        contentHeight="60%"
+    >
+        <content>
+            <Table
+                id="ChargeTable"
+                items="{to_ChargeList}"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Custo" />
+                    </Column>
+                    <Column>
+                        <Text text="Descrição" />
+                    </Column>
+                    <Column>
+                        <Text text="Valor" />
+                    </Column>                   
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{charge_id}" />
+                            <Text text="{charge_desc}" />
+                            <ObjectNumber
+                                number="{calc_amount}"
+                                unit="{calc_amount_curr}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+
+        <endButton>
+            <Button
+                text="Fechar"
+                press=".onCloseChargeDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

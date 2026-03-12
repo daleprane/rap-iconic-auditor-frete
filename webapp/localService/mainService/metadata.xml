@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="cds_zui_tms_auditor_frete" xml:lang="pt" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZC_TMS_AUDITOR_FRETE_DET_LISTType" sap:label="Consumption for Auditor Frete - Detail List" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="sfir_key"/>
+                </Key>
+                <Property Name="sfir_key" Type="Edm.Guid" Nullable="false" sap:label="UUID DFF" sap:quickinfo="ID único do documento de faturamento de frete"/>
+                <Property Name="sfir_id" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="DFF" sap:quickinfo="Documento de faturamento de frete"/>
+                <Property Name="SuplrFrtInvcReqType" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Tipo DFF" sap:quickinfo="Tipo"/>
+                <Property Name="SuplrFrtInvcReqLifeCycSts" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Status DFF" sap:quickinfo="Status do ciclo de vida do documento de faturamento de frete"/>
+                <Property Name="TransportationOrderUUID" Type="Edm.Guid" sap:label="UUID ord.transporte" sap:quickinfo="UUID de ordem de transporte"/>
+                <Property Name="TransportationOrder" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Documento"/>
+                <NavigationProperty Name="to_Main" Relationship="cds_zui_tms_auditor_frete.assoc_574878CBCD91F2E0BEFA8145BFAB6732" FromRole="ToRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732" ToRole="FromRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732"/>
+            </EntityType>
+            <EntityType Name="ZC_TMS_AUDITOR_FRETE_MAINType" sap:label="Consumption Auditor Frete Main" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="sfir_key"/>
+                </Key>
+                <Property Name="sfir_key" Type="Edm.Guid" Nullable="false" sap:label="UUID DFF" sap:quickinfo="ID único do documento de faturamento de frete" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="sfir_id" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="DFF" sap:quickinfo="Documento de faturamento de frete"/>
+                <Property Name="sfir_type" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Tipo DFF" sap:quickinfo="Tipo"/>
+                <Property Name="sfir_type_desc" Type="Edm.String" MaxLength="40" sap:label="Descrição tipo doc.faturamento frete" sap:quickinfo="Descrição de tipo de documento de faturamento de frete"/>
+                <Property Name="sfir_lifecycle" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Status DFF" sap:quickinfo="Status do ciclo de vida do documento de faturamento de frete"/>
+                <Property Name="fo_key" Type="Edm.Guid" sap:label="UUID ord.transporte" sap:quickinfo="UUID de ordem de transporte"/>
+                <Property Name="fo_id" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Documento"/>
+                <Property Name="fo_type" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Tipo de documento" sap:quickinfo="Tipo de documento comercial"/>
+                <Property Name="fo_type_desc" Type="Edm.String" MaxLength="40" sap:label="Descr.tipo ordem de transporte" sap:quickinfo="Descrição do tipo de ordem de transporte"/>
+                <Property Name="miro_id" Type="Edm.String" MaxLength="10"/>
+                <Property Name="miro_year" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:label="Exercício da fatura" sap:quickinfo="Exercício fiscal da fatura ERP"/>
+                <Property Name="sheet_id" Type="Edm.String" MaxLength="10"/>
+                <Property Name="sfir_order_id" Type="Edm.String" MaxLength="10"/>
+                <Property Name="abd_id" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Nº documento"/>
+                <Property Name="nfe_docnum" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Documento contábil"/>
+                <Property Name="tms_amount" Type="Edm.Decimal" Precision="31" Scale="3" sap:unit="tms_amount_cur" sap:variable-scale="true"/>
+                <Property Name="tms_amount_cur" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Moeda do documento" sap:semantics="currency-code"/>
+                <Property Name="plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Centro"/>
+                <Property Name="plant_name" Type="Edm.String" MaxLength="30" sap:label="Nome do centro"/>
+                <Property Name="carrier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Agente de frete"/>
+                <Property Name="carrier_desc" Type="Edm.String" MaxLength="81"/>
+                <Property Name="platenumbers" Type="Edm.String" MaxLength="43"/>
+                <Property Name="incoterm" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Incoterm"/>
+                <Property Name="source_city" Type="Edm.String" MaxLength="40" sap:label="Cidade"/>
+                <Property Name="source_region" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Região" sap:quickinfo="Região (estado, província, condado)"/>
+                <Property Name="source_taxcode" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Domicílio fiscal"/>
+                <Property Name="dest_city" Type="Edm.String" MaxLength="40" sap:label="Cidade"/>
+                <Property Name="dest_region" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Região" sap:quickinfo="Região (estado, província, condado)"/>
+                <Property Name="dest_taxcode" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Domicílio fiscal"/>
+                <Property Name="sfir_amount" Type="Edm.Decimal" Precision="31" Scale="3" sap:unit="sfir_amount_cur" sap:variable-scale="true"/>
+                <Property Name="sfir_amount_cur" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Moeda do documento" sap:semantics="currency-code"/>
+                <Property Name="cte" Type="Edm.String" MaxLength="10" sap:display-format="NonNegative" sap:label="Nº documento"/>
+                <Property Name="cte_year" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Ano"/>
+                <Property Name="cte_type" Type="Edm.String" MaxLength="2" sap:display-format="NonNegative" sap:label="Modelo nota fiscal" sap:quickinfo="Modelo da nota fiscal"/>
+                <Property Name="cte_emission_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Data do documento"/>
+                <Property Name="cte_amount" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="cte_amount_cur" sap:variable-scale="true" sap:label="Val.total incl.imp." sap:quickinfo="Valor total incluindo todos os impostos"/>
+                <Property Name="cte_amount_cur" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Moeda do documento" sap:quickinfo="Moeda do documento SD" sap:semantics="currency-code"/>
+                <Property Name="status" Type="Edm.String" MaxLength="3"/>
+                <NavigationProperty Name="to_DetailList" Relationship="cds_zui_tms_auditor_frete.assoc_574878CBCD91F2E0BEFA8145BFAB6732" FromRole="FromRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732" ToRole="ToRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732"/>
+            </EntityType>
+            <Association Name="assoc_574878CBCD91F2E0BEFA8145BFAB6732" sap:content-version="1">
+                <End Type="cds_zui_tms_auditor_frete.ZC_TMS_AUDITOR_FRETE_MAINType" Multiplicity="1" Role="FromRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Type="cds_zui_tms_auditor_frete.ZC_TMS_AUDITOR_FRETE_DET_LISTType" Multiplicity="*" Role="ToRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732">
+                        <PropertyRef Name="sfir_key"/>
+                    </Principal>
+                    <Dependent Role="ToRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732">
+                        <PropertyRef Name="sfir_key"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="cds_zui_tms_auditor_frete_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZC_TMS_AUDITOR_FRETE_DET_LIST" EntityType="cds_zui_tms_auditor_frete.ZC_TMS_AUDITOR_FRETE_DET_LISTType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZC_TMS_AUDITOR_FRETE_MAIN" EntityType="cds_zui_tms_auditor_frete.ZC_TMS_AUDITOR_FRETE_MAINType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_574878CBCD91F2E0BEFA8145BFAB6732" Association="cds_zui_tms_auditor_frete.assoc_574878CBCD91F2E0BEFA8145BFAB6732" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZC_TMS_AUDITOR_FRETE_MAIN" Role="FromRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732"/>
+                    <End EntitySet="ZC_TMS_AUDITOR_FRETE_DET_LIST" Role="ToRole_assoc_574878CBCD91F2E0BEFA8145BFAB6732"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="cds_zui_tms_auditor_frete.cds_zui_tms_auditor_frete_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="cds_zui_tms_auditor_frete.ZC_TMS_AUDITOR_FRETE_MAINType/to_DetailList" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Composition"/>
+            </Annotations>
+            <Annotations Target="cds_zui_tms_auditor_frete.cds_zui_tms_auditor_frete_Entities/ZC_TMS_AUDITOR_FRETE_MAIN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_tms_auditor_frete.cds_zui_tms_auditor_frete_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Org.OData.Capabilities.V1.BatchSupport">
+                    <Record Type="Org.OData.Capabilities.V1.BatchSupportType">
+                        <PropertyValue Property="ReferencesAcrossChangeSetsSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="/sap/opu/odata/sap/ZUI_TMS_AUDITOR_FRETE/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZUI_TMS_AUDITOR_FRETE/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

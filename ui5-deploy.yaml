@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: zui5auditorfrete
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        ignoreCertErrors: true
+        target:
+          url: https://vhilfds4ci.sap.iconic.com.br:44300
+          client: '100'
+        app:
+          name: ZUITMSAUDFRETE
+          package: ZPTMS_189
+          transport: DS4K906055
+        exclude:
+          - /test/

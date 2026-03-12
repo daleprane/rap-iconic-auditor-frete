@@ -1,0 +1,266 @@
+<mvc:View
+    controllerName="zui5auditorfrete.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:table="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+>
+    <f:DynamicPage id="dynamicPage">
+        <!-- ===== TÍTULO ===== -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Relatório de Log de Auditoria de Frete" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- ===== HEADER COM FILTROS ===== -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <f:content>
+                    <fb:FilterBar
+                        id="filterBar"
+                        useToolbar="true"
+                        search="onSearch"
+                        clear="onClear"
+                        showClearOnFB="true"
+                    >
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem
+                                groupName="Geral"
+                                name="Documento de Liquidação"
+                                label="Documento de Liquidação"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input id="filterSfirId" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                groupName="Geral"
+                                name="Frete"
+                                label="Nº Frete"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input id="filterFOId" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                groupName="Geral"
+                                name="CTE"
+                                label="CT-e"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input id="filterCTe" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                groupName="Geral"
+                                name="Data da Ordem de Frete"
+                                label="Data da Ordem de Frete"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DateRangeSelection
+                                        id="filterFOCreationDate"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem
+                                groupName="Geral"
+                                name="Transportadora"
+                                label="Transportadora"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <Input
+                                        id="filterCarrier"
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onValueHelpCarrier"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+        <f:content>
+            <table:Table
+                id="gridFrete"
+                rows="{/ZC_TMS_AUDITOR_FRETE_MAIN}"
+                visibleRowCount="10"
+                selectionMode="Single"
+                enableColumnReordering="true"
+                enableCellFilter="true"
+                width="100%"
+            >
+                <table:extension>
+                    <OverflowToolbar style="Clear">
+                        <ToolbarSpacer />
+                        <Button
+                            icon="sap-icon://excel-attachment"
+                            tooltip="Exportar planilha excel"
+                            press=".onExportExcel"
+                        />
+                        <Button
+                            icon="sap-icon://download"
+                            text="Download XML CT-e"
+                            tooltip="Download CT-e"
+                            press=".onGetXML"
+                        />
+                    </OverflowToolbar>
+                </table:extension>
+                <table:columns>
+                    <!-- Documento de Liquidação de Frete -->
+                    <table:Column width="auto">
+                        <Label text="Doc. Liquidação Frete" />
+                        <table:template>
+                            <Text text="{sfir_id}" />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Ordem de Frete -->
+                    <table:Column width="auto">
+                        <Label text="Ordem de Frete" />
+                        <table:template>
+                            <Text text="{fo_id}" />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Transportadora -->
+                    <table:Column width="auto">
+                        <Label text="Transportadora" />
+                        <table:template>
+                            <ObjectIdentifier
+                                title="{carrier_desc}"
+                                text="{carrier}"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- PO Frete -->
+                    <table:Column width="auto">
+                        <Label text="PO Frete" />
+                        <table:template>
+                            <Text text="{sfir_order_id}" />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Folha -->
+                    <table:Column width="auto">
+                        <Label text="Folha" />
+                        <table:template>
+                            <Text text="{sheet_id}" />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- ABD -->
+                    <table:Column width="auto">
+                        <Label text="ABD" />
+                        <table:template>
+                            <Text text="{abd_id}" />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- MIRO -->
+                    <table:Column width="auto">
+                        <Label text="MIRO" />
+                        <table:template>
+                            <Text text="{miro_id}" />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- CT-e / NFS-e -->
+                    <table:Column width="auto">
+                        <Label text="CT-e / NFS-e" />
+                        <table:template>
+                            <Text text="{cte} {cte_year}" />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Valor Calculado TMS -->
+                    <table:Column
+                        width="auto"
+                        hAlign="End"
+                    >
+                        <Label text="Valor TMS" />
+                        <table:template>
+                            <ObjectNumber
+                                number="{tms_amount}"
+                                unit="{tms_amount_cur}"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Valor IVA -->
+                    <table:Column
+                        width="auto"
+                        hAlign="End"
+                    >
+                        <Label text="Valor IVA" />
+                        <table:template>
+                            <ObjectNumber
+                                number="{tax_iva}"
+                                unit="BRL"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Valor CT-e / NFS-e -->
+                    <table:Column
+                        width="auto"
+                        hAlign="End"
+                    >
+                        <Label text="Valor CT-e / NFS-e" />
+                        <table:template>
+                            <ObjectNumber
+                                number="{cte_amount}"
+                                unit="{cte_amount_cur}"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Status -->
+                    <table:Column width="auto">
+                        <Label text="Status" />
+                        <table:template>
+                            <ObjectStatus
+                                text="{  path: 'status', formatter: '.statusText' }"
+                                state="{ path: 'status', formatter: '.statusState'}"
+                                icon="{  path: 'status', formatter: '.statusIcon'}"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Log -->
+                    <table:Column
+                        width="auto"
+                        hAlign="Center"
+                    >
+                        <Label text="Log" />
+                        <table:template>
+                            <ObjectStatus
+                                text="{  path: 'log', formatter: '.statusText' }"
+                                state="{ path: 'log', formatter: '.statusState'}"
+                                icon="{  path: 'log', formatter: '.statusIcon'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

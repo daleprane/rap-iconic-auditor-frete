@@ -1,0 +1,252 @@
+<mvc:View
+    controllerName="zui5auditorfrete.controller.DetailList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:table="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+>
+    <f:DynamicPage id="dynamicPage">
+        <!-- ===== TÍTULO ===== -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Relatório de Log de Auditoria de Frete" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- ===== HEADER COM FILTROS ===== -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <f:content>
+                    <VBox class="sapUiSmallMargin">
+                        <form:SimpleForm
+                            id="SimpleFormDisplay354wideDual"
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            title="Empresa: {plant} {plant_name}"
+                            labelSpanXL="4"
+                            labelSpanL="3"
+                            labelSpanM="3"
+                            labelSpanS="9"
+                            adjustLabelSpan="false"
+                            emptySpanXL="0"
+                            emptySpanL="4"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            singleContainerFullSize="false"
+                        >
+                            <form:content>
+                                <core:Title text="" />
+                                <!-- <Label text="Empresa" />
+                                <Text text="{plant} {plant_name}" /> -->
+                                <Label text="Documento de Liquidação" />
+                                <Text text="{sfir_id}" />
+                                <Label text="Ordem de Frete" />
+                                <Text text="{fo_id}" />
+                                <Label text="Transportadora" />
+                                <Text text="{carrier} {carrier_desc}" />
+                                <Label text="Cidade de Origem" />
+                                <Text text="{source_city}" />
+                                <Label text="UF de Origem" />
+                                <Text text="{source_region}" />
+                                <Label text="Código IBGE de Origem" />
+                                <Text text="{source_taxcode}" />
+                                <Label text="Cidade de Destino" />
+                                <Text text="{dest_city}" />
+                                <Label text="UF de Destino" />
+                                <Text text="{dest_region}" />
+                                <Label text="Código IBGE de Destino" />
+                                <Text text="{dest_taxcode}" />
+                                <Label text="Pedido de Compras" />
+                                <Text text="{sfir_order_id}" />
+                                <Label text="Folha de Serviço" />
+                                <Text text="{sheet_id}" />
+                                <Label text="Distribuição de custos" />
+                                <Text text="{abd_id}" />
+                                <Label text="Miro/Ano" />
+                                <Text text="{miro_id} {miro_year}" />
+                                <Label text="Nº CTe/Ano" />
+                                <Text text="{cte} {cte_year}" />
+                                <Label text="Tipo CTe" />
+                                <Text text="{cte_type}" />
+                                <Label text="Data de Emissão do CTe" />
+                                <Text text="{cte_emission_date}" />
+
+                                <core:Title text="" />
+                                <Label text="Incoterms" />
+                                <Text text="{incoterms} {incoterms_desc}" />
+                                <Label text="Placa(s) Veículos" />
+                                <Text text="{platenumbers}" />
+                                <Label text="Valor total do Frete TMS" />
+                                <Text text="{tms_amount} {tms_amount_cur}" />
+                                <Label text="" />
+                                <Text text="" />
+                                <Label text="" />
+                                <Text text="" />
+                                <Label text="IVA" />
+                                <ObjectNumber
+                                    number="{tax_iva}"
+                                    unit="BRL"
+                                />
+                                <Label text="Alíquota" />
+                                <Text text="{aliquota}" />
+
+                                <Label text="" />
+                                <Text text="" />
+                                <Label text="Valor do Frete PO" />
+                                <Text text="{sfir_amount} {sfir_amount_cur}" />
+                                <Label text="Valor CTe" />
+                                <Text text="{cte_amount} {cte_amount_cur}" />
+                                <Label text="Valor Divergente" />
+                                <Text text="" />
+                                <Label text="" />
+                                <Text />
+                                <Label />
+                                <Text />
+                                <Label />
+                                <Text />
+                                <Label text="Detalhes do IVA" />
+                                <Button
+                                    icon="sap-icon://simulate"
+                                    width="10%"
+                                    press=".onOpenIVADialog"
+                                />
+                                <Label text="Detalhes dos custos" />
+                                <Button
+                                    icon="sap-icon://simulate"
+                                    width="10%"
+                                    press=".onOpenChargeDialog"
+                                />
+                            </form:content>
+                        </form:SimpleForm>
+
+                        <form:SimpleForm
+                            id="SimpleFormChange480_12120"
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            title=""
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="12"
+                            labelSpanS="12"
+                            adjustLabelSpan="false"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="1"
+                            singleContainerFullSize="false"
+                        >
+                            <form:content />
+                        </form:SimpleForm>
+                    </VBox>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+        <f:content>
+            <Table
+                id="TableNoteDetail"
+                items="{to_DetailList}"
+                growing="true"
+                    mode="MultiSelect"
+                growingThreshold="10"
+                width="100%"
+            >
+                <!-- Header -->
+                <headerToolbar>
+                    <Toolbar>
+                        <Title
+                            text="Detalhes"
+                            level="H3"
+                        />
+                        <ToolbarSpacer />
+
+                        <Button
+                            text="Download CT-e"
+                            icon="sap-icon://download"
+                            type="Emphasized"
+                            press="onGetXml"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+
+                <!-- Colunas -->
+                <columns>
+                    <!-- Contador -->
+                    <Column width="3rem">
+                        <Text text="#" />
+                    </Column>
+
+                    <!-- Remessa -->
+                    <Column
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text text="Remessa" />
+                    </Column>
+
+                    <!-- Fatura -->
+                    <Column
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text text="Fatura" />
+                    </Column>
+
+                    <!-- Nota Fiscal -->
+                    <Column
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text text="Nota Fiscal" />
+                    </Column>
+
+                    <!-- Valor Nota -->
+                    <Column hAlign="End">
+                        <Text text="Valor Nota" />
+                    </Column>
+                    <Column>
+                        <Text text="Chave da Nota" />
+                    </Column>
+                </columns>
+
+                <!-- Template das linhas -->
+                <items>
+                    <ColumnListItem>
+                        <!-- Contador -->
+                        <Text text="{row_number}" />
+
+                        <!-- Remessa -->
+                        <Text text="{delivery_id}" />
+
+                        <!-- Fatura -->
+                        <Text text="{invoice_id}" />
+
+                        <!-- Nota Fiscal -->
+                        <Text text="{nfe_id}" />
+
+                        <!-- Valor Nota -->
+                        <ObjectNumber
+                            number="{nfe_amount}"
+                            unit="{nfe_amount_cur}"
+                        />
+                        <Text text="{nfe_key}" />
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
