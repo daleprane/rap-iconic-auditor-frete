@@ -525,7 +525,7 @@ sap.ui.define([
                             return;
                         }
 
-                        // SE FOR OUTRO ERRO (500, etc) = Erro técnico
+                        // SE FOR OUTRO ERRO (500, etc) = Erro técnico teste
                         try {
                             var sMsg = JSON.parse(oError.responseText).error.message.value;
                             sap.m.MessageBox.error("Erro ao buscar XML: " + sMsg);
