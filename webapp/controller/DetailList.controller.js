@@ -25,7 +25,7 @@ sap.ui.define([
 
                 // Bind detail page to the selected entity
                 // this.getView().bindElement({
-                //     path: "/ZC_TMS_AUDITOR_FRETE_MAIN(guid'" + sfirKey + "')" teste
+                //     path: "/ZC_TMS_AUDITOR_FRETE_MAIN(guid'" + sfirKey + "')" teste 
                 // });
                 this.getView().bindElement({
                     path: "/ZC_TMS_AUDITOR_FRETE_MAIN(sfir_key=guid'" + sfirKey + "')",
